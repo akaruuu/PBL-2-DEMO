@@ -1,5 +1,5 @@
 const CACHE_NAME = 'pwa-demo-v1';
-const FILES_TO_CACHE = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
+const FILES_TO_CACHE = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 // install: cache all app files
 self.addEventListener('install', (event) => {

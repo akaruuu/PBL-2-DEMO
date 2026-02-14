@@ -42,7 +42,7 @@ function updateOnlineStatus() {
 window.addEventListener('online',  updateOnlineStatus);
 window.addEventListener('offline', updateOnlineStatus);
 
-// installation (work on it)
+// installation
 let installPrompt = null;
 
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -61,10 +61,17 @@ window.addEventListener('appinstalled', () => {
 });
 
 document.getElementById('btn-install').addEventListener('click', async () => {
-  if (!installPrompt) return;
-  installPrompt.prompt();
+  if (!installPrompt) {
+    log('Install prompt not available yet.');
+    return;
+  }
+  await installPrompt.prompt();
   const { outcome } = await installPrompt.userChoice;
   log('Install outcome: ' + outcome);
+  if (outcome === 'accepted') {
+    setDot('dot-install', 'green');
+    document.getElementById('label-install').textContent = 'Installed';
+  }
   installPrompt = null;
 });
 
@@ -101,7 +108,7 @@ document.getElementById('btn-sync').addEventListener('click', async () => {
   try {
     await swReg.sync.register('sync-data');
     setDot('dot-sync', 'yellow');
-    log('Background sync registered — will fire when online.');
+    log('Background sync registered - will fire when online.');
   } catch (e) {
     log('Sync registration failed: ' + e.message);
   }
@@ -117,11 +124,11 @@ document.getElementById('btn-cache').addEventListener('click', async () => {
   if (!names.length) { log('No caches found yet.'); return; }
   const cache = await caches.open(names[0]);
   const keys  = await cache.keys();
-  log(`Cache "${names[0]}" — ${keys.length} file(s) cached:`);
+  log(`Cache "${names[0]}" - ${keys.length} file(s) cached:`);
   keys.forEach((r) => log('  ' + new URL(r.url).pathname));
 });
 
-//notes (offline storage demo)
+// notes (offline storage demo)
 document.getElementById('btn-save').addEventListener('click', () => {
   const text = document.getElementById('note-input').value.trim();
   if (!text) return;
