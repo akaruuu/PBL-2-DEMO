@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PWA Demo</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <h1>PWA</h1>
+  <p class="subtitle">A Progressive Web App.</p>
+
+  <div id="offline-banner">You are offline. The app is still running from cache.</div>
+
+
+  <section>
+    <h2>Status</h2>
+    <div class="status-row"><div class="dot" id="dot-sw"></div> Service Worker</div>
+    <div class="status-row"><div class="dot" id="dot-network"></div> <span id="label-network">Checking...</span></div>
+    <div class="status-row"><div class="dot" id="dot-install"></div> <span id="label-install">Not installable</span></div>
+    <div class="status-row"><div class="dot" id="dot-push"></div> Push Notifications</div>
+    <div class="status-row"><div class="dot" id="dot-sync"></div> Background Sync</div>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <button id="btn-install" disabled>Add to Home Screen</button>
+  </section>
+
+  <section>
+    <h2>Push Notification</h2>
+    <button id="btn-notify">Send Notification</button>
+  </section>
+
+  <section>
+    <h2>Background Sync</h2>
+    <button id="btn-sync">Register Sync</button>
+  </section>
+
+  <section>
+    <h2>Cache</h2>
+    <button id="btn-cache">List Cached Files</button>
+  </section>
+
+  <section>
+    <h2>Offline Storage (localStorage)</h2>
+    <textarea id="note-input" placeholder="Type a note..."></textarea>
+    <button id="btn-save">Save Note</button>
+    <div id="notes-list" style="margin-top:10px"></div>
+  </section>
+
+  <section>
+    <h2>Log</h2>
+    <div id="log"></div>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
